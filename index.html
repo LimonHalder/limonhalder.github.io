@@ -1,3493 +1,2563 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Limon Halder — AI Researcher working on multimodal AI, foundation models, representation learning, and agentic AI."/>
+  <meta name="theme-color" content="#050810"/>
+  <title>Limon Halder — AI Researcher</title>
 
-<meta name="description"
-      content="Limon Halder — AI Researcher working on multimodal AI, vision-language models, mechanistic interpretability, medical AI, EEG, and agentic systems.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-<meta name="author" content="Limon Halder">
+  <style>
+    :root {
+      --bg: #050810;
+      --bg2: #080d18;
+      --surface: rgba(12, 20, 37, .82);
+      --surface2: rgba(16, 27, 47, .72);
+      --border: rgba(148, 163, 184, .13);
+      --border-hi: rgba(99, 179, 237, .34);
+      --text: #edf4ff;
+      --muted: #8b9ab4;
+      --blue: #63b3ed;
+      --purple: #a78bfa;
+      --green: #34d399;
+      --yellow: #fbbf24;
+      --glow: rgba(99, 179, 237, .16);
+      --max: 1160px;
+    }
 
-<title>Limon Halder — AI Researcher</title>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    html {
+      scroll-behavior: smooth;
+    }
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet">
+    body {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(99,179,237,.055), transparent 28%),
+        radial-gradient(circle at 85% 25%, rgba(167,139,250,.045), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Inter", sans-serif;
+      overflow-x: hidden;
+      cursor: auto;
+    }
 
-<style>
+    a {
+      color: inherit;
+    }
 
-/* =========================================================
-   ROOT
-========================================================= */
+    ::selection {
+      background: rgba(99,179,237,.25);
+      color: #fff;
+    }
 
-:root {
-    --bg: #05070d;
-    --bg-soft: #080b14;
-    --surface: rgba(14, 19, 31, 0.72);
-    --surface-solid: #0d121e;
+    /* Background */
 
-    --border: rgba(148, 163, 184, 0.12);
-    --border-hover: rgba(96, 165, 250, 0.4);
+    #stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
 
-    --blue: #60a5fa;
-    --blue-bright: #93c5fd;
-    --purple: #a78bfa;
-    --green: #34d399;
-    --yellow: #fbbf24;
-
-    --text: #edf4ff;
-    --text-soft: #c4d0e2;
-    --muted: #718096;
-    --muted-light: #94a3b8;
-
-    --max-width: 1180px;
-
-    --radius: 16px;
-}
-
-
-/* =========================================================
-   RESET
-========================================================= */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 90px;
-}
-
-body {
-    background: var(--bg);
-    color: var(--text);
-
-    font-family: 'Manrope', sans-serif;
-
-    line-height: 1.6;
-
-    overflow-x: hidden;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-button {
-    font: inherit;
-}
-
-
-/* =========================================================
-   BACKGROUND
-========================================================= */
-
-body::before {
-    content: "";
-
-    position: fixed;
-    inset: 0;
-
-    pointer-events: none;
-    z-index: -3;
-
-    background:
-        radial-gradient(
-            circle at 15% 20%,
-            rgba(96,165,250,.08),
-            transparent 28%
-        ),
-
-        radial-gradient(
-            circle at 85% 65%,
-            rgba(167,139,250,.06),
-            transparent 30%
-        );
-}
-
-.grid-background {
-    position: fixed;
-    inset: 0;
-
-    z-index: -4;
-
-    pointer-events: none;
-
-    background-image:
-        linear-gradient(
-            rgba(148,163,184,.025) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            90deg,
-            rgba(148,163,184,.025) 1px,
-            transparent 1px
-        );
-
-    background-size: 70px 70px;
-
-    mask-image: linear-gradient(
-        to bottom,
-        black,
-        transparent 85%
-    );
-}
-
-#stars {
-    position: fixed;
-    inset: 0;
-
-    z-index: -2;
-
-    pointer-events: none;
-
-    overflow: hidden;
-}
-
-.star {
-    position: absolute;
-
-    width: 2px;
-    height: 2px;
-
-    border-radius: 50%;
-
-    background: white;
-
-    opacity: 0;
-
-    animation:
-        twinkle var(--duration)
-        var(--delay)
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff;
+      opacity: 0;
+      animation:
+        twinkle var(--d,4s)
+        var(--delay,0s)
         infinite ease-in-out;
-}
+    }
 
-@keyframes twinkle {
-
-    0%, 100% {
+    @keyframes twinkle {
+      0%, 100% {
         opacity: 0;
-    }
+        transform: scale(.8);
+      }
 
-    50% {
-        opacity: var(--opacity);
-    }
-}
-
-
-/* =========================================================
-   SCROLL PROGRESS
-========================================================= */
-
-#progress {
-    position: fixed;
-
-    top: 0;
-    left: 0;
-
-    width: 0;
-    height: 2px;
-
-    background: linear-gradient(
-        90deg,
-        var(--blue),
-        var(--purple)
-    );
-
-    z-index: 9999;
-}
-
-
-/* =========================================================
-   NAVIGATION
-========================================================= */
-
-nav {
-    position: fixed;
-
-    top: 16px;
-    left: 50%;
-
-    transform: translateX(-50%);
-
-    width: min(
-        calc(100% - 40px),
-        1100px
-    );
-
-    z-index: 1000;
-
-    display: flex;
-
-    justify-content: space-between;
-    align-items: center;
-
-    padding: 14px 18px;
-
-    background: rgba(7, 10, 18, .72);
-
-    border: 1px solid var(--border);
-
-    border-radius: 14px;
-
-    backdrop-filter: blur(22px);
-
-    box-shadow:
-        0 20px 60px rgba(0,0,0,.25);
-}
-
-.logo {
-    font-family: 'Manrope', sans-serif;
-
-    font-weight: 800;
-
-    letter-spacing: -.05em;
-
-    font-size: 1.05rem;
-}
-
-.logo span {
-    color: var(--blue);
-}
-
-.nav-links {
-    display: flex;
-
-    gap: 25px;
-
-    list-style: none;
-}
-
-.nav-links a {
-    font-family: 'DM Mono', monospace;
-
-    font-size: .65rem;
-
-    text-transform: uppercase;
-
-    letter-spacing: .12em;
-
-    color: var(--muted-light);
-
-    transition: .25s;
-}
-
-.nav-links a:hover {
-    color: var(--blue);
-}
-
-.menu-btn {
-    display: none;
-
-    border: 0;
-
-    background: none;
-
-    color: white;
-
-    cursor: pointer;
-
-    font-size: 1.3rem;
-}
-
-
-/* =========================================================
-   HERO
-========================================================= */
-
-#hero {
-    min-height: 100vh;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    padding:
-        150px
-        24px
-        90px;
-
-    position: relative;
-
-    text-align: center;
-}
-
-.hero-orb {
-    position: absolute;
-
-    width: 650px;
-    height: 650px;
-
-    border-radius: 50%;
-
-    background:
-        radial-gradient(
-            circle,
-            rgba(96,165,250,.12),
-            rgba(96,165,250,.03) 35%,
-            transparent 70%
-        );
-
-    filter: blur(2px);
-
-    animation: orbFloat 8s ease-in-out infinite;
-}
-
-@keyframes orbFloat {
-
-    0%,100% {
+      50% {
+        opacity: var(--op,.55);
         transform: scale(1);
+      }
     }
 
-    50% {
-        transform: scale(1.08);
-    }
-}
-
-.hero-content {
-    position: relative;
-
-    max-width: 920px;
-
-    z-index: 2;
-}
-
-.availability {
-    display: inline-flex;
-
-    align-items: center;
-
-    gap: 9px;
-
-    padding: 7px 13px;
-
-    border-radius: 30px;
-
-    border: 1px solid
-        rgba(52,211,153,.2);
-
-    background:
-        rgba(52,211,153,.05);
-
-    color: var(--green);
-
-    font-family: 'DM Mono', monospace;
-
-    font-size: .65rem;
-
-    letter-spacing: .08em;
-
-    text-transform: uppercase;
-
-    margin-bottom: 28px;
-}
-
-.availability-dot {
-    width: 7px;
-    height: 7px;
-
-    border-radius: 50%;
-
-    background: var(--green);
-
-    box-shadow:
-        0 0 12px
-        rgba(52,211,153,.8);
-
-    animation: blink 2s infinite;
-}
-
-@keyframes blink {
-
-    50% {
-        opacity: .35;
-    }
-}
-
-.hero-name {
-    font-size:
-        clamp(
-            4rem,
-            11vw,
-            8.8rem
-        );
-
-    line-height: .86;
-
-    letter-spacing: -.075em;
-
-    font-weight: 800;
-
-    background:
-        linear-gradient(
-            135deg,
-            #ffffff 5%,
-            #dbeafe 42%,
-            #60a5fa 72%,
-            #a78bfa 100%
-        );
-
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-
-    background-clip: text;
-}
-
-.hero-role {
-    margin-top: 28px;
-
-    font-family: 'Instrument Serif', serif;
-
-    font-style: italic;
-
-    font-size:
-        clamp(
-            1.25rem,
-            3vw,
-            1.9rem
-        );
-
-    color: var(--text-soft);
-}
-
-.hero-description {
-    max-width: 700px;
-
-    margin:
-        22px
-        auto
-        0;
-
-    color: var(--muted-light);
-
-    font-size: .9rem;
-
-    line-height: 1.9;
-}
-
-.hero-description strong {
-    color: var(--text);
-}
-
-.hero-actions {
-    display: flex;
-
-    justify-content: center;
-
-    flex-wrap: wrap;
-
-    gap: 12px;
-
-    margin-top: 34px;
-}
-
-.btn {
-    display: inline-flex;
-
-    align-items: center;
-
-    gap: 9px;
-
-    padding:
-        12px
-        20px;
-
-    border-radius: 8px;
-
-    font-family: 'DM Mono', monospace;
-
-    font-size: .67rem;
-
-    letter-spacing: .08em;
-
-    text-transform: uppercase;
-
-    transition:
-        transform .25s,
-        border .25s,
-        background .25s;
-}
-
-.btn-primary {
-    color: #07101d;
-
-    background: var(--blue);
-
-    border: 1px solid var(--blue);
-}
-
-.btn-primary:hover {
-    transform: translateY(-3px);
-
-    background: var(--blue-bright);
-
-    box-shadow:
-        0 15px 35px
-        rgba(96,165,250,.2);
-}
-
-.btn-secondary {
-    border: 1px solid var(--border);
-
-    color: var(--text-soft);
-
-    background:
-        rgba(255,255,255,.025);
-}
-
-.btn-secondary:hover {
-    transform: translateY(-3px);
-
-    border-color: var(--border-hover);
-
-    color: var(--blue);
-}
-
-.hero-metrics {
-    display: flex;
-
-    justify-content: center;
-
-    flex-wrap: wrap;
-
-    gap: 0;
-
-    margin:
-        60px
-        auto
-        0;
-
-    max-width: 760px;
-
-    border-top:
-        1px solid var(--border);
-
-    border-bottom:
-        1px solid var(--border);
-}
-
-.metric {
-    flex: 1;
-
-    min-width: 140px;
-
-    padding: 20px;
-
-    border-right:
-        1px solid var(--border);
-}
-
-.metric:last-child {
-    border-right: none;
-}
-
-.metric-number {
-    font-size: 1.55rem;
-
-    font-weight: 800;
-
-    letter-spacing: -.04em;
-
-    color: var(--blue);
-}
-
-.metric-label {
-    margin-top: 3px;
-
-    font-family: 'DM Mono', monospace;
-
-    font-size: .57rem;
-
-    color: var(--muted);
-
-    text-transform: uppercase;
-
-    letter-spacing: .12em;
-}
-
-
-/* =========================================================
-   GENERAL
-========================================================= */
-
-section {
-    position: relative;
-}
-
-.container {
-    width:
-        min(
-            calc(100% - 48px),
-            var(--max-width)
-        );
-
-    margin: auto;
-}
-
-.section {
-    padding: 115px 0;
-}
-
-.section-heading {
-    margin-bottom: 52px;
-}
-
-.section-index {
-    font-family: 'DM Mono', monospace;
-
-    font-size: .62rem;
-
-    letter-spacing: .18em;
-
-    text-transform: uppercase;
-
-    color: var(--blue);
-
-    margin-bottom: 9px;
-}
-
-.section-title {
-    font-size:
-        clamp(
-            2.2rem,
-            5vw,
-            3.8rem
-        );
-
-    letter-spacing: -.055em;
-
-    line-height: 1;
-
-    font-weight: 800;
-}
-
-.section-subtitle {
-    max-width: 650px;
-
-    margin-top: 16px;
-
-    color: var(--muted);
-
-    font-size: .82rem;
-
-    line-height: 1.8;
-}
-
-.section-rule {
-    width: 70px;
-
-    height: 2px;
-
-    margin-top: 20px;
-
-    background:
-        linear-gradient(
-            90deg,
-            var(--blue),
-            transparent
-        );
-}
-
-
-/* =========================================================
-   ABOUT
-========================================================= */
-
-.about-grid {
-    display: grid;
-
-    grid-template-columns:
-        1.15fr .85fr;
-
-    gap: 80px;
-
-    align-items: center;
-}
-
-.about-copy p {
-    color: var(--muted-light);
-
-    font-size: .88rem;
-
-    line-height: 2;
-
-    margin-bottom: 20px;
-}
-
-.about-copy strong {
-    color: var(--text);
-}
-
-.research-box {
-    position: relative;
-
-    padding: 30px;
-
-    border-radius: var(--radius);
-
-    border:
-        1px solid var(--border);
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(96,165,250,.07),
-            rgba(167,139,250,.035)
-        );
-
-    overflow: hidden;
-}
-
-.research-box::before {
-    content: "";
-
-    position: absolute;
-
-    width: 200px;
-    height: 200px;
-
-    right: -80px;
-    top: -80px;
-
-    border-radius: 50%;
-
-    border:
-        1px solid
-        rgba(96,165,250,.15);
-}
-
-.research-label {
-    font-family: 'DM Mono', monospace;
-
-    color: var(--green);
-
-    font-size: .62rem;
-
-    letter-spacing: .12em;
-
-    text-transform: uppercase;
-
-    margin-bottom: 20px;
-}
-
-.research-list {
-    list-style: none;
-}
-
-.research-list li {
-    display: flex;
-
-    gap: 12px;
-
-    padding:
-        13px
-        0;
-
-    border-bottom:
-        1px solid var(--border);
-
-    color: var(--text-soft);
-
-    font-size: .76rem;
-}
-
-.research-list li:last-child {
-    border-bottom: none;
-}
-
-.research-list span {
-    color: var(--blue);
-}
-
-
-/* =========================================================
-   RESEARCH FOCUS
-========================================================= */
-
-.focus-section {
-    background:
-        linear-gradient(
-            180deg,
-            transparent,
-            rgba(8,11,20,.9),
-            transparent
-        );
-}
-
-.focus-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(4, 1fr);
-
-    gap: 15px;
-}
-
-.focus-card {
-    min-height: 190px;
-
-    padding: 25px;
-
-    border:
-        1px solid var(--border);
-
-    border-radius: var(--radius);
-
-    background:
-        rgba(13,18,30,.65);
-
-    transition:
-        transform .3s,
-        border .3s,
-        background .3s;
-}
-
-.focus-card:hover {
-    transform: translateY(-7px);
-
-    border-color:
-        var(--border-hover);
-
-    background:
-        rgba(20,27,44,.9);
-}
-
-.focus-number {
-    font-family: 'DM Mono', monospace;
-
-    font-size: .58rem;
-
-    color: var(--blue);
-
-    letter-spacing: .1em;
-}
-
-.focus-card h3 {
-    margin-top: 28px;
-
-    font-size: 1rem;
-
-    letter-spacing: -.025em;
-}
-
-.focus-card p {
-    margin-top: 10px;
-
-    font-size: .7rem;
-
-    line-height: 1.75;
-
-    color: var(--muted);
-}
-
-
-/* =========================================================
-   SKILLS
-========================================================= */
-
-.skills-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(3, 1fr);
-
-    gap: 15px;
-}
-
-.skill-card {
-    padding: 27px;
-
-    border:
-        1px solid var(--border);
-
-    border-radius: var(--radius);
-
-    background:
-        var(--surface);
-}
-
-.skill-title {
-    color: var(--purple);
-
-    font-family: 'DM Mono', monospace;
-
-    font-size: .65rem;
-
-    letter-spacing: .1em;
-
-    text-transform: uppercase;
-
-    margin-bottom: 18px;
-}
-
-.tags {
-    display: flex;
-
-    flex-wrap: wrap;
-
-    gap: 7px;
-}
-
-.tag {
-    padding:
-        5px
-        9px;
-
-    border-radius: 5px;
-
-    border:
-        1px solid
-        rgba(167,139,250,.14);
-
-    background:
-        rgba(167,139,250,.05);
-
-    color: var(--text-soft);
-
-    font-family: 'DM Mono', monospace;
-
-    font-size: .58rem;
-
-    transition: .2s;
-}
-
-.tag:hover {
-    color: white;
-
-    border-color:
-        rgba(167,139,250,.35);
-
-    background:
-        rgba(167,139,250,.12);
-}
-
-
-/* =========================================================
-   FEATURED RESEARCH
-========================================================= */
-
-.research-feature {
-    display: grid;
-
-    grid-template-columns:
-        1.1fr .9fr;
-
-    border:
-        1px solid var(--border);
-
-    border-radius: 20px;
-
-    overflow: hidden;
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(96,165,250,.06),
-            rgba(167,139,250,.035)
-        );
-}
-
-.feature-main {
-    padding: 45px;
-}
-
-.feature-side {
-    padding: 45px;
-
-    border-left:
-        1px solid var(--border);
-
-    background:
-        rgba(0,0,0,.12);
-}
-
-.feature-status {
-    display: inline-block;
-
-    color: var(--green);
-
-    font-family: 'DM Mono', monospace;
-
-    font-size: .6rem;
-
-    text-transform: uppercase;
-
-    letter-spacing: .1em;
-
-    margin-bottom: 20px;
-}
-
-.feature-title {
-    font-size:
-        clamp(
-            1.6rem,
-            3vw,
-            2.5rem
-        );
-
-    line-height: 1.08;
-
-    letter-spacing: -.05em;
-}
-
-.feature-description {
-    margin-top: 18px;
-
-    color: var(--muted-light);
-
-    font-size: .78rem;
-
-    line-height: 1.9;
-}
-
-.feature-question {
-    margin-top: 25px;
-
-    padding:
-        18px;
-
-    border-left:
-        2px solid var(--blue);
-
-    background:
-        rgba(96,165,250,.04);
-
-    color: var(--text-soft);
-
-    font-family: 'Instrument Serif', serif;
-
-    font-style: italic;
-
-    font-size: 1.15rem;
-}
-
-.feature-side h4 {
-    font-family: 'DM Mono', monospace;
-
-    font-size: .62rem;
-
-    letter-spacing: .1em;
-
-    color: var(--blue);
-
-    text-transform: uppercase;
-
-    margin-bottom: 18px;
-}
-
-.feature-list {
-    list-style: none;
-}
-
-.feature-list li {
-    font-size: .7rem;
-
-    color: var(--muted-light);
-
-    padding:
-        11px 0;
-
-    border-bottom:
-        1px solid var(--border);
-}
-
-.feature-list li::before {
-    content: "→";
-
-    color: var(--blue);
-
-    margin-right: 9px;
-}
-
-
-/* =========================================================
-   PROJECTS
-========================================================= */
-
-.projects-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(2, 1fr);
-
-    gap: 16px;
-}
-
-.project {
-    position: relative;
-
-    padding: 30px;
-
-    border:
-        1px solid var(--border);
-
-    border-radius: var(--radius);
-
-    background:
-        var(--surface);
-
-    overflow: hidden;
-
-    transition:
-        transform .3s,
-        border .3s;
-}
-
-.project:hover {
-    transform: translateY(-6px);
-
-    border-color:
-        var(--border-hover);
-}
-
-.project::after {
-    content: "";
-
-    position: absolute;
-
-    width: 180px;
-    height: 180px;
-
-    right: -100px;
-    bottom: -100px;
-
-    border-radius: 50%;
-
-    background:
-        rgba(96,165,250,.04);
-}
-
-.project-number {
-    font-family: 'DM Mono', monospace;
-
-    font-size: .58rem;
-
-    color: var(--green);
-
-    letter-spacing: .12em;
-}
-
-.project h3 {
-    margin-top: 18px;
-
-    font-size: 1.15rem;
-
-    line-height: 1.35;
-
-    letter-spacing: -.025em;
-}
-
-.project p {
-    margin-top: 12px;
-
-    color: var(--muted);
-
-    font-size: .72rem;
-
-    line-height: 1.85;
-}
-
-.project .tags {
-    margin-top: 20px;
-}
-
-.project-footer {
-    display: flex;
-
-    align-items: center;
-
-    justify-content: space-between;
-
-    gap: 15px;
-
-    margin-top: 28px;
-
-    padding-top: 16px;
-
-    border-top:
-        1px solid var(--border);
-}
-
-.status {
-    font-family: 'DM Mono', monospace;
-
-    font-size: .56rem;
-
-    letter-spacing: .08em;
-
-    color: var(--green);
-
-    text-transform: uppercase;
-}
-
-.project-link {
-    font-family: 'DM Mono', monospace;
-
-    font-size: .6rem;
-
-    color: var(--blue);
-}
-
-
-/* =========================================================
-   PUBLICATIONS
-========================================================= */
-
-.publications {
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 14px;
-}
-
-.publication {
-    display: grid;
-
-    grid-template-columns:
-        90px 1fr auto;
-
-    gap: 25px;
-
-    align-items: start;
-
-    padding:
-        28px 30px;
-
-    border:
-        1px solid var(--border);
-
-    border-radius: 14px;
-
-    background:
-        rgba(13,18,30,.6);
-
-    transition: .25s;
-}
-
-.publication:hover {
-    border-color:
-        var(--border-hover);
-}
-
-.pub-year {
-    color: var(--blue);
-
-    font-family: 'DM Mono', monospace;
-
-    font-size: .7rem;
-}
-
-.pub-title {
-    font-size: .9rem;
-
-    line-height: 1.55;
-
-    color: var(--text);
-}
-
-.pub-venue {
-    margin-top: 7px;
-
-    color: var(--purple);
-
-    font-family: 'DM Mono', monospace;
-
-    font-size: .6rem;
-}
-
-.pub-action {
-    font-family: 'DM Mono', monospace;
-
-    color: var(--blue);
-
-    font-size: .58rem;
-
-    white-space: nowrap;
-}
-
-
-/* =========================================================
-   TIMELINE
-========================================================= */
-
-.timeline {
-    position: relative;
-
-    max-width: 850px;
-}
-
-.timeline::before {
-    content: "";
-
-    position: absolute;
-
-    left: 6px;
-
-    top: 8px;
-
-    bottom: 8px;
-
-    width: 1px;
-
-    background:
-        linear-gradient(
-            var(--blue),
-            rgba(96,165,250,.05)
-        );
-}
-
-.timeline-item {
-    position: relative;
-
-    padding-left: 42px;
-
-    margin-bottom: 48px;
-}
-
-.timeline-item:last-child {
-    margin-bottom: 0;
-}
-
-.timeline-dot {
-    position: absolute;
-
-    left: 0;
-    top: 5px;
-
-    width: 13px;
-    height: 13px;
-
-    border-radius: 50%;
-
-    border:
-        2px solid var(--blue);
-
-    background: var(--bg);
-
-    box-shadow:
-        0 0 15px
-        rgba(96,165,250,.35);
-}
-
-.timeline-date {
-    color: var(--green);
-
-    font-family: 'DM Mono', monospace;
-
-    font-size: .6rem;
-
-    letter-spacing: .1em;
-
-    text-transform: uppercase;
-}
-
-.timeline-title {
-    margin-top: 8px;
-
-    font-size: 1.15rem;
-
-    font-weight: 700;
-}
-
-.timeline-org {
-    margin-top: 3px;
-
-    color: var(--purple);
-
-    font-size: .72rem;
-}
-
-.timeline-desc {
-    margin-top: 13px;
-
-    color: var(--muted);
-
-    font-size: .72rem;
-
-    line-height: 1.8;
-}
-
-.timeline-desc li {
-    list-style: none;
-
-    margin-bottom: 5px;
-}
-
-.timeline-desc li::before {
-    content: "›";
-
-    color: var(--blue);
-
-    margin-right: 8px;
-}
-
-
-/* =========================================================
-   AWARDS
-========================================================= */
-
-.awards-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(3,1fr);
-
-    gap: 15px;
-}
-
-.award {
-    padding: 28px;
-
-    border:
-        1px solid var(--border);
-
-    border-radius: var(--radius);
-
-    background:
-        var(--surface);
-}
-
-.award-icon {
-    font-size: 1.5rem;
-}
-
-.award h3 {
-    margin-top: 18px;
-
-    font-size: .95rem;
-}
-
-.award p {
-    margin-top: 8px;
-
-    color: var(--muted);
-
-    font-size: .7rem;
-
-    line-height: 1.75;
-}
-
-
-/* =========================================================
-   CONTACT
-========================================================= */
-
-.contact {
-    padding:
-        130px
-        0
-        90px;
-
-    text-align: center;
-}
-
-.contact-box {
-    max-width: 780px;
-
-    margin: auto;
-}
-
-.contact-title {
-    font-size:
-        clamp(
-            3rem,
-            7vw,
-            5.5rem
-        );
-
-    line-height: .95;
-
-    letter-spacing: -.07em;
-}
-
-.contact-title span {
-    font-family: 'Instrument Serif', serif;
-
-    font-style: italic;
-
-    color: var(--blue);
-}
-
-.contact-description {
-    max-width: 560px;
-
-    margin:
-        20px
-        auto
-        30px;
-
-    color: var(--muted);
-
-    font-size: .8rem;
-
-    line-height: 1.8;
-}
-
-.socials {
-    display: flex;
-
-    justify-content: center;
-
-    flex-wrap: wrap;
-
-    gap: 9px;
-}
-
-.social {
-    padding:
-        10px
-        15px;
-
-    border:
-        1px solid var(--border);
-
-    border-radius: 8px;
-
-    color: var(--muted-light);
-
-    font-family: 'DM Mono', monospace;
-
-    font-size: .6rem;
-
-    transition: .25s;
-}
-
-.social:hover {
-    color: var(--blue);
-
-    border-color:
-        var(--border-hover);
-
-    transform: translateY(-2px);
-}
-
-.email-copy {
-    margin-top: 18px;
-
-    color: var(--muted);
-
-    font-family: 'DM Mono', monospace;
-
-    font-size: .58rem;
-
-    cursor: pointer;
-}
-
-.email-copy:hover {
-    color: var(--blue);
-}
-
-
-/* =========================================================
-   FOOTER
-========================================================= */
-
-footer {
-    padding:
-        30px
-        20px;
-
-    border-top:
-        1px solid var(--border);
-
-    text-align: center;
-
-    color: var(--muted);
-
-    font-family: 'DM Mono', monospace;
-
-    font-size: .55rem;
-
-    letter-spacing: .08em;
-}
-
-
-/* =========================================================
-   REVEAL
-========================================================= */
-
-.reveal {
-    opacity: 0;
-
-    transform: translateY(25px);
-
-    transition:
-        opacity .75s ease,
-        transform .75s ease;
-}
-
-.reveal.visible {
-    opacity: 1;
-
-    transform: translateY(0);
-}
-
-
-/* =========================================================
-   RESPONSIVE
-========================================================= */
-
-@media(max-width: 900px) {
-
-    .about-grid,
-    .research-feature {
-        grid-template-columns: 1fr;
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: .18;
+      background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
     }
 
-    .feature-side {
-        border-left: 0;
-
-        border-top:
-            1px solid var(--border);
-    }
-
-    .focus-grid {
-        grid-template-columns:
-            repeat(2,1fr);
-    }
-
-    .skills-grid {
-        grid-template-columns:
-            repeat(2,1fr);
-    }
-
-    .awards-grid {
-        grid-template-columns:
-            1fr;
-    }
-
-}
-
-@media(max-width: 700px) {
-
-    nav {
-        top: 10px;
-
-        width:
-            calc(100% - 20px);
-    }
-
-    .nav-links {
-        position: absolute;
-
-        top: calc(100% + 8px);
-
-        left: 0;
-        right: 0;
-
-        padding: 18px;
-
-        flex-direction: column;
-
-        gap: 18px;
-
-        background:
-            rgba(7,10,18,.96);
-
-        border:
-            1px solid var(--border);
-
-        border-radius: 12px;
-
-        display: none;
-    }
-
-    .nav-links.open {
-        display: flex;
-    }
-
-    .menu-btn {
-        display: block;
-    }
-
-    .hero-name {
-        font-size:
-            clamp(
-                3.5rem,
-                17vw,
-                6rem
-            );
-    }
-
-    .hero-metrics {
-        display: grid;
-
-        grid-template-columns:
-            repeat(2,1fr);
-    }
-
-    .metric {
-        border-right:
-            1px solid var(--border);
-
-        border-bottom:
-            1px solid var(--border);
-    }
-
-    .metric:nth-child(2n) {
-        border-right: none;
-    }
-
-    .metric:nth-last-child(-n+2) {
-        border-bottom: none;
-    }
-
-    .focus-grid,
-    .skills-grid,
-    .projects-grid {
-        grid-template-columns:
-            1fr;
-    }
-
-    .publication {
-        grid-template-columns:
-            1fr;
-
-        gap: 10px;
-    }
-
-    .pub-action {
-        margin-top: 4px;
-    }
-
-    .section {
-        padding: 85px 0;
+    section {
+      position: relative;
+      z-index: 2;
     }
 
     .container {
-        width:
-            calc(100% - 32px);
+      width: min(var(--max), calc(100% - 3rem));
+      margin: auto;
     }
 
-    .feature-main,
-    .feature-side {
-        padding: 28px;
+    /* Navigation */
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 4vw;
+      background: rgba(5,8,16,.72);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid var(--border);
     }
 
-}
-
-@media(prefers-reduced-motion: reduce) {
-
-    html {
-        scroll-behavior: auto;
+    .nav-logo {
+      font-family: "Manrope", sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+      color: var(--blue);
+      text-decoration: none;
     }
 
-    *,
-    *::before,
-    *::after {
-        animation-duration: .01ms !important;
-
-        animation-iteration-count: 1 !important;
-
-        transition-duration: .01ms !important;
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
     }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: .72rem;
+      letter-spacing: .02em;
+      transition: .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-status {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .68rem;
+      color: var(--green);
+      letter-spacing: .02em;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px rgba(52,211,153,.75);
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: .35;
+      }
+    }
+
+    /* Hero */
+
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 1.5rem 5rem;
+      overflow: hidden;
+    }
+
+    .hero-orb {
+      position: absolute;
+      width: 680px;
+      height: 680px;
+      border-radius: 50%;
+      background:
+        radial-gradient(
+          circle,
+          rgba(99,179,237,.10),
+          transparent 68%
+        );
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+      animation: pulse 7s ease-in-out infinite;
+    }
+
+    .hero-orb2 {
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      border-radius: 50%;
+      background:
+        radial-gradient(
+          circle,
+          rgba(167,139,250,.08),
+          transparent 70%
+        );
+      top: 42%;
+      left: 57%;
+      transform: translate(-50%,-50%);
+      animation: pulse 9s ease-in-out infinite reverse;
+    }
+
+    @keyframes pulse {
+      0%,100% {
+        opacity: .8;
+        transform: translate(-50%,-50%) scale(1);
+      }
+
+      50% {
+        opacity: 1;
+        transform: translate(-50%,-50%) scale(1.08);
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 940px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      border: 1px solid rgba(52,211,153,.28);
+      background: rgba(52,211,153,.045);
+      color: var(--green);
+      padding: .45rem .9rem;
+      border-radius: 999px;
+      font-size: .7rem;
+      letter-spacing: .04em;
+      margin-bottom: 1.7rem;
+    }
+
+    .hero-name {
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(3.6rem, 8vw, 6.8rem);
+      line-height: .92;
+      font-weight: 800;
+      letter-spacing: -.055em;
+      background:
+        linear-gradient(
+          135deg,
+          #fff 5%,
+          #dbeafe 42%,
+          var(--blue) 68%,
+          var(--purple) 100%
+        );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-role {
+      margin: 1.4rem auto 0;
+      font-family: "Inter", sans-serif;
+      font-style: normal;
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      color: #aab7cc;
+      line-height: 1.6;
+    }
+
+    .hero-desc {
+      max-width: 710px;
+      margin: 1.4rem auto 0;
+      color: var(--muted);
+      font-size: .92rem;
+      line-height: 1.8;
+    }
+
+    .hero-cta {
+      display: flex;
+      justify-content: center;
+      gap: .8rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      text-decoration: none;
+      padding: .78rem 1.25rem;
+      border-radius: 5px;
+      font-size: .72rem;
+      letter-spacing: .03em;
+      transition: .25s;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #06101c;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 14px 35px rgba(99,179,237,.22);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border-hi);
+      color: #a9bad0;
+      background: rgba(255,255,255,.015);
+    }
+
+    .btn-outline:hover {
+      transform: translateY(-3px);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    .hero-meta {
+      margin: 2.7rem auto 0;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: .65rem;
+      color: #71839f;
+      font-size: .72rem;
+      letter-spacing: .01em;
+    }
+
+    .meta-pill {
+      padding: .4rem .7rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255,255,255,.015);
+    }
+
+    .stats {
+      margin: 2.8rem auto 0;
+      max-width: 760px;
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat {
+      padding: 1.15rem .5rem;
+      border-right: 1px solid var(--border);
+    }
+
+    .stat:last-child {
+      border-right: 0;
+    }
+
+    .stat-num {
+      font-family: "Manrope", sans-serif;
+      font-weight: 800;
+      font-size: 1.6rem;
+      color: var(--blue);
+    }
+
+    .stat-label {
+      margin-top: .25rem;
+      color: #70819b;
+      font-size: .66rem;
+      letter-spacing: .03em;
+    }
+
+    /* Sections */
+
+    .section {
+      padding: 7.5rem 0;
+    }
+
+    .section.alt {
+      background:
+        linear-gradient(
+          180deg,
+          transparent,
+          rgba(8,13,24,.82),
+          transparent
+        );
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 2rem;
+      align-items: end;
+      margin-bottom: 3rem;
+    }
+
+    .section-kicker {
+      color: var(--blue);
+      font-size: .68rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      margin-bottom: .55rem;
+    }
+
+    .section-title {
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(1.9rem,3.5vw,2.8rem);
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: -.035em;
+    }
+
+    .section-sub {
+      max-width: 430px;
+      color: var(--muted);
+      font-size: .86rem;
+      line-height: 1.7;
+      text-align: right;
+    }
+
+    .line {
+      width: 48px;
+      height: 2px;
+      background:
+        linear-gradient(
+          90deg,
+          var(--blue),
+          transparent
+        );
+      margin-top: 1rem;
+    }
+
+    /* About */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .about-copy p {
+      font-size: .92rem;
+      line-height: 1.85;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .about-copy strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .research-focus {
+      margin-top: 1.6rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+    }
+
+    .focus {
+      padding: .4rem .7rem;
+      border-radius: 4px;
+      font-size: .68rem;
+      color: #aebbd0;
+      border: 1px solid var(--border);
+      background: rgba(99,179,237,.035);
+    }
+
+    .info-stack {
+      display: grid;
+      gap: .8rem;
+    }
+
+    .info-card {
+      padding: 1.1rem 1.2rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface);
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: .25s;
+    }
+
+    .info-card:hover {
+      transform: translateX(5px);
+      border-color: var(--border-hi);
+    }
+
+    .info-icon {
+      font-size: 1.05rem;
+    }
+
+    .info-title {
+      font-family: "Manrope", sans-serif;
+      font-size: .76rem;
+      font-weight: 700;
+      margin-bottom: .25rem;
+    }
+
+    .info-text {
+      font-size: .78rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    /* Skills */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 1rem;
+    }
+
+    .skill-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.35rem;
+      background: var(--surface);
+      min-height: 180px;
+      transition: .25s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(167,139,250,.35);
+    }
+
+    .skill-title {
+      font-family: "Manrope", sans-serif;
+      font-size: .72rem;
+      text-transform: none;
+      letter-spacing: .03em;
+      color: var(--purple);
+      margin-bottom: 1rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .42rem;
+    }
+
+    .tag {
+      font-size: .68rem;
+      color: #91a1b9;
+      border: 1px solid rgba(167,139,250,.15);
+      background: rgba(167,139,250,.045);
+      padding: .3rem .55rem;
+      border-radius: 3px;
+    }
+
+    /* Projects */
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 1.15rem;
+    }
+
+    .project {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 1.7rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background:
+        linear-gradient(
+          145deg,
+          rgba(13,23,41,.9),
+          rgba(9,15,27,.82)
+        );
+      transition: .3s;
+    }
+
+    .project::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 2px;
+      background:
+        linear-gradient(
+          90deg,
+          var(--blue),
+          var(--purple)
+        );
+      opacity: 0;
+      transition: .25s;
+    }
+
+    .project:hover {
+      transform: translateY(-5px);
+      border-color: rgba(99,179,237,.3);
+      box-shadow: 0 20px 50px rgba(0,0,0,.2);
+    }
+
+    .project:hover::after {
+      opacity: 1;
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .project-num {
+      font-size: .64rem;
+      color: var(--green);
+      letter-spacing: .04em;
+    }
+
+    .project-state {
+      font-size: .62rem;
+      color: #7788a2;
+      text-transform: none;
+      letter-spacing: .02em;
+    }
+
+    .project h3 {
+      font-family: "Manrope", sans-serif;
+      font-size: 1.02rem;
+      line-height: 1.35;
+      margin-bottom: .65rem;
+    }
+
+    .project p {
+      font-size: .82rem;
+      line-height: 1.75;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .metric {
+      margin-top: 1rem;
+      padding: .65rem .75rem;
+      border-left: 2px solid var(--blue);
+      background: rgba(99,179,237,.045);
+      font-size: .72rem;
+      color: #aebed3;
+      line-height: 1.6;
+    }
+
+    .project .tags {
+      margin-top: 1.15rem;
+    }
+
+    .project-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1.2rem;
+      padding-top: .85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .repo-link {
+      font-size: .68rem;
+      color: var(--blue);
+      text-decoration: none;
+      letter-spacing: .02em;
+    }
+
+    .repo-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Publications */
+
+    .pub-list {
+      display: grid;
+      gap: .9rem;
+    }
+
+    .pub {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 1.4rem;
+      padding: 1.4rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      transition: .25s;
+    }
+
+    .pub:hover {
+      border-color: rgba(99,179,237,.28);
+    }
+
+    .pub-year {
+      font-family: "Manrope", sans-serif;
+      font-size: .72rem;
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .pub h3 {
+      font-size: .88rem;
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    .pub-venue {
+      margin-top: .35rem;
+      color: var(--purple);
+      font-size: .72rem;
+      line-height: 1.6;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: .65rem;
+      font-size: .6rem;
+      letter-spacing: .04em;
+      text-transform: none;
+      padding: .25rem .6rem;
+      border-radius: 999px;
+    }
+
+    .published {
+      color: var(--green);
+      border: 1px solid rgba(52,211,153,.22);
+      background: rgba(52,211,153,.06);
+    }
+
+    .review {
+      color: var(--yellow);
+      border: 1px solid rgba(251,191,36,.22);
+      background: rgba(251,191,36,.06);
+    }
+
+    .doi {
+      font-size: .65rem;
+      color: #73839b;
+      margin-top: .5rem;
+    }
+
+    .doi a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    /* Experience */
+
+    .timeline {
+      position: relative;
+      max-width: 900px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 2.8rem;
+      margin-bottom: 2.8rem;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 0;
+      top: 5px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 2px solid var(--blue);
+      background: var(--bg);
+      box-shadow:
+        0 0 0 5px rgba(99,179,237,.035);
+    }
+
+    .timeline-item:hover .timeline-dot {
+      background: var(--blue);
+      box-shadow:
+        0 0 18px rgba(99,179,237,.35);
+    }
+
+    .date {
+      font-size: .64rem;
+      color: var(--green);
+      letter-spacing: .04em;
+      text-transform: none;
+    }
+
+    .timeline h3 {
+      font-family: "Manrope", sans-serif;
+      font-size: 1rem;
+      margin: .3rem 0 .15rem;
+    }
+
+    .org {
+      font-size: .72rem;
+      color: var(--purple);
+      margin-bottom: .65rem;
+    }
+
+    .timeline ul {
+      list-style: none;
+    }
+
+    .timeline li {
+      font-size: .8rem;
+      line-height: 1.75;
+      color: var(--muted);
+      padding-left: .9rem;
+      position: relative;
+    }
+
+    .timeline li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      color: var(--blue);
+    }
+
+    /* Honors */
+
+    .honor-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 1rem;
+    }
+
+    .honor {
+      padding: 1.4rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      transition: .25s;
+    }
+
+    .honor:hover {
+      transform: translateY(-4px);
+      border-color: rgba(251,191,36,.3);
+    }
+
+    .honor-icon {
+      font-size: 1.35rem;
+      margin-bottom: .8rem;
+    }
+
+    .honor h3 {
+      font-family: "Manrope", sans-serif;
+      font-size: .76rem;
+      margin-bottom: .45rem;
+    }
+
+    .honor p {
+      font-size: .72rem;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    /* Contact */
+
+    #contact {
+      text-align: center;
+      padding: 8rem 0 6rem;
+    }
+
+    .contact-box {
+      max-width: 760px;
+      margin: auto;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      font-size: .88rem;
+      line-height: 1.75;
+      margin: 1rem auto 2rem;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: .65rem;
+    }
+
+    .contact-link {
+      text-decoration: none;
+      padding: .75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: #9baac0;
+      font-size: .7rem;
+      transition: .25s;
+    }
+
+    .contact-link:hover {
+      color: #fff;
+      border-color: var(--blue);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 1.7rem;
+      border-top: 1px solid var(--border);
+      color: #5f7089;
+      font-size: .65rem;
+      letter-spacing: .01em;
+    }
+
+    /* Reveal */
 
     .reveal {
-        opacity: 1;
-
-        transform: none;
+      opacity: 0;
+      transform: translateY(25px);
+      transition:
+        opacity .7s ease,
+        transform .7s ease;
     }
-}
 
-</style>
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #294763;
+      border-radius: 4px;
+    }
+
+    /* Responsive */
+
+    @media(max-width:900px) {
+
+      .skills-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .honor-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media(max-width:700px) {
+
+      nav {
+        padding: .9rem 1rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-status {
+        font-size: .55rem;
+      }
+
+      .container {
+        width: min(100% - 2rem,var(--max));
+      }
+
+      #hero {
+        padding: 7rem 1rem 4rem;
+      }
+
+      .hero-name {
+        font-size: clamp(3.4rem,18vw,5.4rem);
+      }
+
+      .stats {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .stat:nth-child(2) {
+        border-right: 0;
+      }
+
+      .stat:nth-child(-n+2) {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .section {
+        padding: 5.2rem 0;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-sub {
+        text-align: left;
+        margin-top: 1rem;
+      }
+
+      .skills-grid,
+      .honor-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pub {
+        grid-template-columns: 1fr;
+        gap: .45rem;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
 </head>
-
 
 <body>
 
-<div id="progress"></div>
+  <div id="stars"></div>
 
-<div class="grid-background"></div>
+  <!-- Navigation -->
 
-<div id="stars"></div>
+  <nav>
+    <a class="nav-logo" href="#hero">LH.</a>
 
-
-<!-- ======================================================
-     NAVIGATION
-======================================================= -->
-
-<nav>
-
-    <a href="#hero" class="logo">
-        LH<span>.</span>
-    </a>
-
-    <ul class="nav-links" id="navLinks">
-
-        <li>
-            <a href="#about">About</a>
-        </li>
-
-        <li>
-            <a href="#research">Research</a>
-        </li>
-
-        <li>
-            <a href="#projects">Projects</a>
-        </li>
-
-        <li>
-            <a href="#publications">Publications</a>
-        </li>
-
-        <li>
-            <a href="#experience">Journey</a>
-        </li>
-
-        <li>
-            <a href="#contact">Contact</a>
-        </li>
-
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
 
-    <button
-        class="menu-btn"
-        id="menuBtn"
-        aria-label="Open navigation menu">
-        ☰
-    </button>
-
-</nav>
+    <div class="nav-status">
+      <span class="status-dot"></span>
+      Open to research
+    </div>
+  </nav>
 
 
-<!-- ======================================================
-     HERO
-======================================================= -->
+  <!-- HERO -->
 
-<section id="hero">
+  <section id="hero">
 
     <div class="hero-orb"></div>
+    <div class="hero-orb2"></div>
 
     <div class="hero-content">
 
-        <div class="availability">
+      <div class="eyebrow">
+        AI Researcher & Engineer · Bangladesh
+      </div>
 
-            <span class="availability-dot"></span>
+      <h1 class="hero-name">
+        Limon<br>Halder
+      </h1>
 
-            Exploring Research Opportunities
+      <p class="hero-role">
+        Multimodal AI · Foundation Models · Representation Learning · Agentic Systems
+      </p>
 
+      <p class="hero-desc">
+        AI researcher and engineer building intelligent systems across
+        language, vision, biomedical signals, and agentic workflows.
+        My current work focuses on multimodal foundation models,
+        efficient LLM architectures, visual reasoning, and
+        representation learning for healthcare.
+      </p>
+
+      <div class="hero-cta">
+
+        <a href="#projects" class="btn btn-primary">
+          Explore Research ↓
+        </a>
+
+        <a href="mailto:limonhalder79@gmail.com" class="btn btn-outline">
+          Contact Me ↗
+        </a>
+
+      </div>
+
+      <div class="hero-meta">
+
+        <span class="meta-pill">
+          Jashore, Bangladesh
+        </span>
+
+        <span class="meta-pill">
+          B.Sc. EEE · KUET
+        </span>
+
+        <span class="meta-pill">
+          3.27 / 4.00
+        </span>
+
+        <span class="meta-pill">
+          2 IEEE Conference Papers
+        </span>
+
+      </div>
+
+      <div class="stats">
+
+        <div class="stat">
+          <div class="stat-num">3</div>
+          <div class="stat-label">
+            Research Publications
+          </div>
         </div>
 
-
-        <h1 class="hero-name">
-            Limon<br>
-            Halder
-        </h1>
-
-
-        <p class="hero-role">
-            AI Researcher · Multimodal Intelligence · Mechanistic Interpretability
-        </p>
-
-
-        <p class="hero-description">
-
-            I build and study intelligent systems at the intersection of
-            <strong>multimodal AI, vision-language models, medical AI,
-            representation learning, and agentic systems.</strong>
-
-            My current research explores how models represent, reason about,
-            and transform visual information internally.
-
-        </p>
-
-
-        <div class="hero-actions">
-
-            <a
-                href="#research"
-                class="btn btn-primary">
-                Explore Research →
-            </a>
-
-            <a
-                href="#publications"
-                class="btn btn-secondary">
-                Publications
-            </a>
-
-            <a
-                href="mailto:limonhalder79@gmail.com"
-                class="btn btn-secondary">
-                Contact Me
-            </a>
-
+        <div class="stat">
+          <div class="stat-num">51</div>
+          <div class="stat-label">
+            GitHub Repositories
+          </div>
         </div>
 
-
-        <div class="hero-metrics">
-
-            <div class="metric">
-
-                <div class="metric-number">
-                    2
-                </div>
-
-                <div class="metric-label">
-                    IEEE Publications
-                </div>
-
-            </div>
-
-
-            <div class="metric">
-
-                <div class="metric-number">
-                    40+
-                </div>
-
-                <div class="metric-label">
-                    Kaggle Notebooks
-                </div>
-
-            </div>
-
-
-            <div class="metric">
-
-                <div class="metric-number">
-                    500+
-                </div>
-
-                <div class="metric-label">
-                    Kaggle Upvotes
-                </div>
-
-            </div>
-
-
-            <div class="metric">
-
-                <div class="metric-number">
-                    2026
-                </div>
-
-                <div class="metric-label">
-                    Current Research
-                </div>
-
-            </div>
-
+        <div class="stat">
+          <div class="stat-num">40+</div>
+          <div class="stat-label">
+            Kaggle Notebooks
+          </div>
         </div>
+
+        <div class="stat">
+          <div class="stat-num">500+</div>
+          <div class="stat-label">
+            Kaggle Upvotes
+          </div>
+        </div>
+
+      </div>
 
     </div>
 
-</section>
+  </section>
 
 
-<!-- ======================================================
-     ABOUT
-======================================================= -->
+  <!-- ABOUT -->
 
-<section id="about" class="section">
+  <section id="about" class="section">
 
-<div class="container">
+    <div class="container">
 
-    <div class="section-heading reveal">
+      <div class="about-grid">
 
-        <div class="section-index">
-            01 / About
-        </div>
+        <div class="reveal">
 
-        <h2 class="section-title">
-            Researcher.<br>
-            Builder.<br>
-            Explorer.
-        </h2>
+          <div class="section-kicker">
+            01 — Research Profile
+          </div>
 
-        <div class="section-rule"></div>
+          <h2 class="section-title">
+            Building models<br>
+            that understand.
+          </h2>
 
-    </div>
+          <div class="line"></div>
 
-
-    <div class="about-grid">
-
-        <div class="about-copy reveal">
+          <div class="about-copy" style="margin-top:1.5rem">
 
             <p>
-                I'm an AI/ML researcher and engineer with a background
-                in Electrical and Electronic Engineering from
-                <strong>Khulna University of Engineering & Technology
-                (KUET)</strong>.
+              I am an
+              <strong>AI/ML researcher and engineer</strong>
+              with a background in Electrical and Electronic
+              Engineering from
+              <strong>
+                Khulna University of Engineering & Technology (KUET)
+              </strong>.
             </p>
 
             <p>
-                My earlier work focused on
-                <strong>medical AI and biomedical signal processing</strong>,
-                including EEG-based Alzheimer's Disease and
-                Frontotemporal Dementia detection, medical image
-                segmentation, and physiological signal classification.
+              My research has moved from
+              <strong>
+                medical imaging and EEG-based neurological disease detection
+              </strong>
+              toward foundation models, large language models,
+              multimodal reasoning, and agentic AI.
             </p>
 
             <p>
-                My research direction is now expanding toward
-                <strong>multimodal AI, vision-language models,
-                mechanistic interpretability, representation learning,
-                world models, and agentic AI</strong>.
+              I am particularly interested in understanding how
+              representations are learned, transformed, and used
+              by modern foundation models — from
+              <strong>
+                efficient attention and MoE architectures
+              </strong>
+              to
+              <strong>
+                visual token reasoning and multimodal medical AI
+              </strong>.
             </p>
 
-            <p>
-                I am particularly interested in understanding not only
-                <strong>what a model predicts</strong>, but
-                <strong>where and how that computation emerges
-                inside the model.</strong>
-            </p>
+          </div>
 
-        </div>
+          <div class="research-focus">
 
-
-        <div class="research-box reveal">
-
-            <div class="research-label">
-                Current research interests
-            </div>
-
-            <ul class="research-list">
-
-                <li>
-                    <span>01</span>
-                    Multimodal & Vision-Language Models
-                </li>
-
-                <li>
-                    <span>02</span>
-                    Mechanistic Interpretability
-                </li>
-
-                <li>
-                    <span>03</span>
-                    Spatial & Visual Reasoning
-                </li>
-
-                <li>
-                    <span>04</span>
-                    Representation Learning
-                </li>
-
-                <li>
-                    <span>05</span>
-                    Medical AI & EEG
-                </li>
-
-                <li>
-                    <span>06</span>
-                    Agentic AI & World Models
-                </li>
-
-            </ul>
-
-        </div>
-
-    </div>
-
-</div>
-
-</section>
-
-
-<!-- ======================================================
-     RESEARCH FOCUS
-======================================================= -->
-
-<section id="research" class="section focus-section">
-
-<div class="container">
-
-    <div class="section-heading reveal">
-
-        <div class="section-index">
-            02 / Research
-        </div>
-
-        <h2 class="section-title">
-            What I'm trying to understand.
-        </h2>
-
-        <p class="section-subtitle">
-
-            My research is increasingly centered on understanding
-            internal computation in intelligent models and building
-            systems that can reason, adapt, and interact across modalities.
-
-        </p>
-
-        <div class="section-rule"></div>
-
-    </div>
-
-
-    <div class="focus-grid">
-
-        <article class="focus-card reveal">
-
-            <div class="focus-number">
-                RESEARCH 01
-            </div>
-
-            <h3>
-                Multimodal Intelligence
-            </h3>
-
-            <p>
-                Understanding how vision and language representations
-                interact inside large multimodal models.
-            </p>
-
-        </article>
-
-
-        <article class="focus-card reveal">
-
-            <div class="focus-number">
-                RESEARCH 02
-            </div>
-
-            <h3>
-                Mechanistic Interpretability
-            </h3>
-
-            <p>
-                Localizing causal computation using activation patching,
-                probing, attention analysis, and circuit-level methods.
-            </p>
-
-        </article>
-
-
-        <article class="focus-card reveal">
-
-            <div class="focus-number">
-                RESEARCH 03
-            </div>
-
-            <h3>
-                Spatial Reasoning
-            </h3>
-
-            <p>
-                Studying how VLMs represent geometric transformations,
-                relations, rotation, and spatial concepts.
-            </p>
-
-        </article>
-
-
-        <article class="focus-card reveal">
-
-            <div class="focus-number">
-                RESEARCH 04
-            </div>
-
-            <h3>
-                Medical AI
-            </h3>
-
-            <p>
-                Applying deep learning and graph-based representations
-                to neurological signals and medical imaging.
-            </p>
-
-        </article>
-
-    </div>
-
-</div>
-
-</section>
-
-
-<!-- ======================================================
-     FEATURED RESEARCH
-======================================================= -->
-
-<section class="section">
-
-<div class="container">
-
-    <div class="research-feature reveal">
-
-        <div class="feature-main">
-
-            <div class="feature-status">
-                ● Current Research Direction
-            </div>
-
-            <h2 class="feature-title">
-                Rotating the Circuit:
-                Mechanistic Interpretability
-                of Spatial Transformation
-                in Vision-Language Models
-            </h2>
-
-            <p class="feature-description">
-
-                I am investigating where rotation-dependent computation
-                is causally localized inside vision-language models.
-                The goal is to move beyond behavioral accuracy and identify
-                the internal representations, layers, tokens, and heads
-                responsible for transforming spatial relations.
-
-            </p>
-
-            <div class="feature-question">
-
-                “When an image is rotated, where inside a VLM
-                is the original spatial relation transformed
-                into the new relation?”
-
-            </div>
-
-        </div>
-
-
-        <div class="feature-side">
-
-            <h4>
-                Methodological direction
-            </h4>
-
-            <ul class="feature-list">
-
-                <li>
-                    Matched clean / rotated image pairs
-                </li>
-
-                <li>
-                    Layer-wise activation patching
-                </li>
-
-                <li>
-                    Causal-effect localization
-                </li>
-
-                <li>
-                    Visual token analysis
-                </li>
-
-                <li>
-                    Attention and head-level analysis
-                </li>
-
-                <li>
-                    Logit-level interpretation
-                </li>
-
-            </ul>
-
-        </div>
-
-    </div>
-
-</div>
-
-</section>
-
-
-<!-- ======================================================
-     SKILLS
-======================================================= -->
-
-<section id="skills" class="section">
-
-<div class="container">
-
-    <div class="section-heading reveal">
-
-        <div class="section-index">
-            03 / Technical Stack
-        </div>
-
-        <h2 class="section-title">
-            Tools I build with.
-        </h2>
-
-        <div class="section-rule"></div>
-
-    </div>
-
-
-    <div class="skills-grid">
-
-        <div class="skill-card reveal">
-
-            <div class="skill-title">
-                Languages
-            </div>
-
-            <div class="tags">
-
-                <span class="tag">Python</span>
-                <span class="tag">C</span>
-                <span class="tag">C++</span>
-                <span class="tag">LaTeX</span>
-
-            </div>
-
-        </div>
-
-
-        <div class="skill-card reveal">
-
-            <div class="skill-title">
-                Deep Learning
-            </div>
-
-            <div class="tags">
-
-                <span class="tag">PyTorch</span>
-                <span class="tag">TensorFlow</span>
-                <span class="tag">Keras</span>
-                <span class="tag">CUDA</span>
-
-            </div>
-
-        </div>
-
-
-        <div class="skill-card reveal">
-
-            <div class="skill-title">
-                LLM / Agents
-            </div>
-
-            <div class="tags">
-
-                <span class="tag">LangChain</span>
-                <span class="tag">LangGraph</span>
-                <span class="tag">OpenAI API</span>
-                <span class="tag">Gemma</span>
-                <span class="tag">Ollama</span>
-
-            </div>
-
-        </div>
-
-
-        <div class="skill-card reveal">
-
-            <div class="skill-title">
-                Multimodal AI
-            </div>
-
-            <div class="tags">
-
-                <span class="tag">VLMs</span>
-                <span class="tag">CLIP</span>
-                <span class="tag">Vision Encoders</span>
-                <span class="tag">Activation Patching</span>
-
-            </div>
-
-        </div>
-
-
-        <div class="skill-card reveal">
-
-            <div class="skill-title">
-                Data & Retrieval
-            </div>
-
-            <div class="tags">
-
-                <span class="tag">FAISS</span>
-                <span class="tag">ChromaDB</span>
-                <span class="tag">Pinecone</span>
-                <span class="tag">PostgreSQL</span>
-                <span class="tag">MongoDB</span>
-
-            </div>
-
-        </div>
-
-
-        <div class="skill-card reveal">
-
-            <div class="skill-title">
-                Engineering
-            </div>
-
-            <div class="tags">
-
-                <span class="tag">FastAPI</span>
-                <span class="tag">Docker</span>
-                <span class="tag">GitHub Actions</span>
-                <span class="tag">Airflow</span>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
-
-</section>
-
-
-<!-- ======================================================
-     PROJECTS
-======================================================= -->
-
-<section id="projects" class="section">
-
-<div class="container">
-
-    <div class="section-heading reveal">
-
-        <div class="section-index">
-            04 / Selected Work
-        </div>
-
-        <h2 class="section-title">
-            Research & Engineering.
-        </h2>
-
-        <div class="section-rule"></div>
-
-    </div>
-
-
-    <div class="projects-grid">
-
-
-        <article class="project reveal">
-
-            <div class="project-number">
-                PROJECT 01 · PUBLISHED
-            </div>
-
-            <h3>
-                EEG-Based Neurological Disease Detection
-            </h3>
-
-            <p>
-
-                Developed EEG representations using functional
-                connectivity and 3D connectivity matrices for
-                Alzheimer's Disease and Frontotemporal Dementia
-                classification. Compared GNN and 3D-CNN approaches.
-
-            </p>
-
-            <div class="tags">
-
-                <span class="tag">EEG</span>
-                <span class="tag">GNN</span>
-                <span class="tag">3D-CNN</span>
-                <span class="tag">PyTorch</span>
-                <span class="tag">MNE</span>
-
-            </div>
-
-            <div class="project-footer">
-
-                <span class="status">
-                    IEEE ECCE 2025
-                </span>
-
-                <a
-                    class="project-link"
-                    href="https://doi.org/10.1109/ECCE64574.2025.11013802"
-                    target="_blank"
-                    rel="noopener">
-                    DOI →
-                </a>
-
-            </div>
-
-        </article>
-
-
-        <article class="project reveal">
-
-            <div class="project-number">
-                PROJECT 02 · PUBLISHED
-            </div>
-
-            <h3>
-                Fetal Head Segmentation & HC Measurement
-            </h3>
-
-            <p>
-
-                Built a Residual U-Net based system for fetal head
-                segmentation in ultrasound images and automated
-                head circumference measurement.
-
-            </p>
-
-            <div class="tags">
-
-                <span class="tag">Residual U-Net</span>
-                <span class="tag">Ultrasound</span>
-                <span class="tag">TensorFlow</span>
-                <span class="tag">OpenCV</span>
-
-            </div>
-
-            <div class="project-footer">
-
-                <span class="status">
-                    IEEE ICICT 2024
-                </span>
-
-                <a
-                    class="project-link"
-                    href="https://doi.org/10.1109/ICICT64387.2024.10839692"
-                    target="_blank"
-                    rel="noopener">
-                    DOI →
-                </a>
-
-            </div>
-
-        </article>
-
-
-        <article class="project reveal">
-
-            <div class="project-number">
-                PROJECT 03 · RESEARCH
-            </div>
-
-            <h3>
-                Mechanistic Interpretability of VLM Spatial Reasoning
-            </h3>
-
-            <p>
-
-                Investigating the internal computation of vision-language
-                models using activation patching, layer-wise causal
-                localization, visual token analysis, and attention
-                head interventions.
-
-            </p>
-
-            <div class="tags">
-
-                <span class="tag">VLM</span>
-                <span class="tag">Qwen3-VL</span>
-                <span class="tag">Interpretability</span>
-                <span class="tag">VAP</span>
-
-            </div>
-
-            <div class="project-footer">
-
-                <span class="status">
-                    Ongoing Research
-                </span>
-
-                <span class="project-link">
-                    2026 →
-                </span>
-
-            </div>
-
-        </article>
-
-
-        <article class="project reveal">
-
-            <div class="project-number">
-                PROJECT 04 · PRODUCTION
-            </div>
-
-            <h3>
-                Agentic RAG Systems
-            </h3>
-
-            <p>
-
-                Designed multi-agent workflows with tool calling,
-                retrieval-augmented generation, autonomous reasoning,
-                API integration, and enterprise workflow automation.
-
-            </p>
-
-            <div class="tags">
-
-                <span class="tag">LangGraph</span>
-                <span class="tag">FastAPI</span>
-                <span class="tag">RAG</span>
-                <span class="tag">Gemma</span>
-
-            </div>
-
-            <div class="project-footer">
-
-                <span class="status">
-                    Production
-                </span>
-
-                <span class="project-link">
-                    AI Systems →
-                </span>
-
-            </div>
-
-        </article>
-
-
-        <article class="project reveal">
-
-            <div class="project-number">
-                PROJECT 05 · ONGOING
-            </div>
-
-            <h3>
-                Agentic Federated Learning
-            </h3>
-
-            <p>
-
-                Exploring agentic strategies for federated learning
-                under heterogeneous and non-IID client distributions,
-                with emphasis on client drift and adaptive coordination.
-
-            </p>
-
-            <div class="tags">
-
-                <span class="tag">Federated Learning</span>
-                <span class="tag">PyTorch</span>
-                <span class="tag">Agents</span>
-
-            </div>
-
-            <div class="project-footer">
-
-                <span class="status">
-                    In Progress
-                </span>
-
-                <span class="project-link">
-                    Research →
-                </span>
-
-            </div>
-
-        </article>
-
-
-        <article class="project reveal">
-
-            <div class="project-number">
-                PROJECT 06 · COMPETITION
-            </div>
-
-            <h3>
-                Heart Sound Classification
-            </h3>
-
-            <p>
-
-                Developed a BiLSTM-based system for four-class
-                heart sound classification for the BUET BME
-                National Biomed Datathon.
-
-            </p>
-
-            <div class="tags">
-
-                <span class="tag">BiLSTM</span>
-                <span class="tag">Audio DSP</span>
-                <span class="tag">PyTorch</span>
-
-            </div>
-
-            <div class="project-footer">
-
-                <span class="status">
-                    Finalist · 2024
-                </span>
-
-            </div>
-
-        </article>
-
-    </div>
-
-</div>
-
-</section>
-
-
-<!-- ======================================================
-     PUBLICATIONS
-======================================================= -->
-
-<section id="publications" class="section">
-
-<div class="container">
-
-    <div class="section-heading reveal">
-
-        <div class="section-index">
-            05 / Publications
-        </div>
-
-        <h2 class="section-title">
-            Research Output.
-        </h2>
-
-        <p class="section-subtitle">
-            Selected peer-reviewed and ongoing research contributions.
-        </p>
-
-        <div class="section-rule"></div>
-
-    </div>
-
-
-    <div class="publications">
-
-
-        <article class="publication reveal">
-
-            <div class="pub-year">
-                2025
-            </div>
-
-            <div>
-
-                <div class="pub-title">
-
-                    EEG Connectivity and Power Spectral Density-Based
-                    Classification of Alzheimer's Disease and
-                    Frontotemporal Dementia Using 3D Convolutional
-                    Neural Networks
-
-                </div>
-
-                <div class="pub-venue">
-                    IEEE Energy Conversion Congress & Exposition (ECCE)
-                </div>
-
-            </div>
-
-            <a
-                class="pub-action"
-                href="https://doi.org/10.1109/ECCE64574.2025.11013802"
-                target="_blank"
-                rel="noopener">
-                DOI ↗
-            </a>
-
-        </article>
-
-
-        <article class="publication reveal">
-
-            <div class="pub-year">
-                2024
-            </div>
-
-            <div>
-
-                <div class="pub-title">
-
-                    Fetal Head Segmentation and Head Circumference
-                    Measurement Using Residual U-Net
-
-                </div>
-
-                <div class="pub-venue">
-                    IEEE International Conference on Information
-                    and Communication Technology (ICICT)
-                </div>
-
-            </div>
-
-            <a
-                class="pub-action"
-                href="https://doi.org/10.1109/ICICT64387.2024.10839692"
-                target="_blank"
-                rel="noopener">
-                DOI ↗
-            </a>
-
-        </article>
-
-
-        <article class="publication reveal">
-
-            <div class="pub-year">
-                2026
-            </div>
-
-            <div>
-
-                <div class="pub-title">
-
-                    Prompt-Conditioned Channel Attention for
-                    Hierarchical Feature Modulation toward
-                    Anatomy-Agnostic Segmentation
-
-                </div>
-
-                <div class="pub-venue">
-                    IEEE Journal of Translational Engineering
-                    in Health and Medicine · Under Review
-                </div>
-
-            </div>
-
-            <span class="pub-action">
-                REVIEW
+            <span class="focus">
+              Native Multimodal AI
             </span>
 
-        </article>
+            <span class="focus">
+              Large Language Models
+            </span>
+
+            <span class="focus">
+              Representation Learning
+            </span>
+
+            <span class="focus">
+              Agentic AI
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <div class="info-stack reveal">
+
+          <div class="info-card">
+
+            <div class="info-icon">🎓</div>
+
+            <div>
+              <div class="info-title">
+                Education
+              </div>
+
+              <div class="info-text">
+                B.Sc. in Electrical & Electronic Engineering ·
+                KUET · CGPA 3.27/4.00 · Jan 2020 – Sep 2025
+              </div>
+            </div>
+
+          </div>
+
+
+          <div class="info-card">
+
+            <div class="info-icon">🧠</div>
+
+            <div>
+              <div class="info-title">
+                Thesis
+              </div>
+
+              <div class="info-text">
+                3D CNN and Mamba Attention-Guided GNNs for
+                EEG-based Alzheimer's Disease and
+                Frontotemporal Dementia Classification.
+              </div>
+            </div>
+
+          </div>
+
+
+          <div class="info-card">
+
+            <div class="info-icon">🔬</div>
+
+            <div>
+              <div class="info-title">
+                Current Research
+              </div>
+
+              <div class="info-text">
+                Adaptive visual token pruning, latent visual reasoning,
+                and multimodal foundation models for medical applications.
+              </div>
+            </div>
+
+          </div>
+
+
+          <div class="info-card">
+
+            <div class="info-icon">⚙️</div>
+
+            <div>
+              <div class="info-title">
+                Industry
+              </div>
+
+              <div class="info-text">
+                Trainee AI Engineer at PetaBytz Technologies Inc. ·
+                Sep 2025 – Feb 2026.
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
 
     </div>
 
-</div>
-
-</section>
+  </section>
 
 
-<!-- ======================================================
-     EXPERIENCE
-======================================================= -->
+  <!-- SKILLS -->
 
-<section id="experience" class="section">
+  <section id="skills" class="section alt">
 
-<div class="container">
+    <div class="container">
 
-    <div class="section-heading reveal">
+      <div class="section-head reveal">
 
-        <div class="section-index">
-            06 / Journey
-        </div>
+        <div>
 
-        <h2 class="section-title">
-            From signals to systems.
-        </h2>
+          <div class="section-kicker">
+            02 — Technical Expertise
+          </div>
 
-        <div class="section-rule"></div>
+          <h2 class="section-title">
+            Technical Expertise
+          </h2>
 
-    </div>
-
-
-    <div class="timeline">
-
-
-        <div class="timeline-item reveal">
-
-            <div class="timeline-dot"></div>
-
-            <div class="timeline-date">
-                2025 — Present
-            </div>
-
-            <div class="timeline-title">
-                Trainee AI Engineer
-            </div>
-
-            <div class="timeline-org">
-                PetaBytz Technologies Inc.
-            </div>
-
-            <ul class="timeline-desc">
-
-                <li>
-                    Developed Agentic AI and RAG systems.
-                </li>
-
-                <li>
-                    Designed multi-agent workflows and tool integrations.
-                </li>
-
-                <li>
-                    Worked with LLM fine-tuning and model deployment.
-                </li>
-
-                <li>
-                    Built production APIs and retrieval infrastructure.
-                </li>
-
-            </ul>
+          <div class="line"></div>
 
         </div>
 
-
-        <div class="timeline-item reveal">
-
-            <div class="timeline-dot"></div>
-
-            <div class="timeline-date">
-                2024 — 2025
-            </div>
-
-            <div class="timeline-title">
-                Undergraduate Thesis Research
-            </div>
-
-            <div class="timeline-org">
-                KUET · EEG-Based Neurological Disease Detection
-            </div>
-
-            <ul class="timeline-desc">
-
-                <li>
-                    Developed EEG connectivity representations.
-                </li>
-
-                <li>
-                    Investigated GNN and 3D-CNN architectures.
-                </li>
-
-                <li>
-                    Studied Alzheimer's Disease and FTD classification.
-                </li>
-
-            </ul>
-
-        </div>
-
-
-        <div class="timeline-item reveal">
-
-            <div class="timeline-dot"></div>
-
-            <div class="timeline-date">
-                2020 — 2025
-            </div>
-
-            <div class="timeline-title">
-                B.Sc. Electrical & Electronic Engineering
-            </div>
-
-            <div class="timeline-org">
-                Khulna University of Engineering & Technology
-            </div>
-
-            <ul class="timeline-desc">
-
-                <li>
-                    CGPA: 3.27 / 4.00.
-                </li>
-
-                <li>
-                    Worked on biomedical AI and machine learning research.
-                </li>
-
-                <li>
-                    Active in AI and engineering communities.
-                </li>
-
-            </ul>
-
-        </div>
-
-
-        <div class="timeline-item reveal">
-
-            <div class="timeline-dot"></div>
-
-            <div class="timeline-date">
-                2026 — Present
-            </div>
-
-            <div class="timeline-title">
-                Independent Research
-            </div>
-
-            <div class="timeline-org">
-                Multimodal AI · Mechanistic Interpretability
-            </div>
-
-            <ul class="timeline-desc">
-
-                <li>
-                    Studying internal computation in vision-language models.
-                </li>
-
-                <li>
-                    Investigating causal localization of spatial reasoning.
-                </li>
-
-                <li>
-                    Exploring activation patching and circuit-level analysis.
-                </li>
-
-            </ul>
-
-        </div>
-
-
-    </div>
-
-</div>
-
-</section>
-
-
-<!-- ======================================================
-     AWARDS
-======================================================= -->
-
-<section class="section">
-
-<div class="container">
-
-    <div class="section-heading reveal">
-
-        <div class="section-index">
-            07 / Recognition
-        </div>
-
-        <h2 class="section-title">
-            Selected Recognition.
-        </h2>
-
-        <div class="section-rule"></div>
-
-    </div>
-
-
-    <div class="awards-grid">
-
-
-        <div class="award reveal">
-
-            <div class="award-icon">
-                🏆
-            </div>
-
-            <h3>
-                Biomed Datathon Finalist
-            </h3>
-
-            <p>
-                BUET BME 2024 national-level biomedical
-                machine learning competition.
-            </p>
-
-        </div>
-
-
-        <div class="award reveal">
-
-            <div class="award-icon">
-                📊
-            </div>
-
-            <h3>
-                Kaggle Notebooks Expert
-            </h3>
-
-            <p>
-                40+ public notebooks and 500+ community
-                upvotes across machine learning projects.
-            </p>
-
-        </div>
-
-
-        <div class="award reveal">
-
-            <div class="award-icon">
-                🎓
-            </div>
-
-            <h3>
-                KUET Merit Scholarship
-            </h3>
-
-            <p>
-                Academic merit scholarship during undergraduate study.
-            </p>
-
-        </div>
-
-    </div>
-
-</div>
-
-</section>
-
-
-<!-- ======================================================
-     CONTACT
-======================================================= -->
-
-<section id="contact" class="contact">
-
-<div class="container">
-
-    <div class="contact-box reveal">
-
-        <div class="section-index">
-            08 / Contact
-        </div>
-
-        <h2 class="contact-title">
-
-            Let's build something
-            <span>meaningful.</span>
-
-        </h2>
-
-        <p class="contact-description">
-
-            I'm interested in research collaborations, graduate research
-            opportunities, multimodal AI, mechanistic interpretability,
-            and ambitious AI projects.
-
+        <p class="section-sub">
+          Machine learning research, model development,
+          and production AI systems.
         </p>
 
+      </div>
 
-        <div class="socials">
 
-            <a
-                class="social"
-                href="mailto:limonhalder79@gmail.com">
-                Email
-            </a>
+      <div class="skills-grid">
 
-            <!-- Replace with your real GitHub URL -->
-            <a
-                class="social"
-                href="https://github.com/"
-                target="_blank"
-                rel="noopener">
-                GitHub ↗
-            </a>
+        <div class="skill-card reveal">
 
-            <!-- Replace with your real LinkedIn URL -->
-            <a
-                class="social"
-                href="https://linkedin.com/"
-                target="_blank"
-                rel="noopener">
-                LinkedIn ↗
-            </a>
+          <div class="skill-title">
+            Programming
+          </div>
 
-            <!-- Replace with your real Kaggle URL -->
-            <a
-                class="social"
-                href="https://www.kaggle.com/"
-                target="_blank"
-                rel="noopener">
-                Kaggle ↗
-            </a>
-
-            <!-- Add Google Scholar when available -->
-            <a
-                class="social"
-                href="#"
-                onclick="return false;">
-                Google Scholar
-            </a>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">C/C++</span>
+            <span class="tag">MATLAB</span>
+            <span class="tag">HTML</span>
+            <span class="tag">LaTeX</span>
+          </div>
 
         </div>
 
 
-        <div
-            class="email-copy"
-            id="copyEmail">
+        <div class="skill-card reveal">
 
-            limonhalder79@gmail.com · click to copy
+          <div class="skill-title">
+            Deep Learning
+          </div>
+
+          <div class="tags">
+            <span class="tag">PyTorch</span>
+            <span class="tag">TensorFlow</span>
+            <span class="tag">Keras</span>
+            <span class="tag">Scikit-learn</span>
+            <span class="tag">LangChain</span>
+            <span class="tag">LangGraph</span>
+          </div>
 
         </div>
+
+
+        <div class="skill-card reveal">
+
+          <div class="skill-title">
+            Scientific Computing
+          </div>
+
+          <div class="tags">
+            <span class="tag">NumPy</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">Matplotlib</span>
+            <span class="tag">Plotly</span>
+            <span class="tag">Seaborn</span>
+            <span class="tag">OpenCV</span>
+            <span class="tag">ITK-SNAP</span>
+          </div>
+
+        </div>
+
+
+        <div class="skill-card reveal">
+
+          <div class="skill-title">
+            Development & Infra
+          </div>
+
+          <div class="tags">
+            <span class="tag">Docker</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">GitHub Actions</span>
+            <span class="tag">Apache Airflow</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">MongoDB</span>
+            <span class="tag">FAISS</span>
+            <span class="tag">ChromaDB</span>
+            <span class="tag">Linux</span>
+          </div>
+
+        </div>
+
+      </div>
 
     </div>
 
-</div>
-
-</section>
+  </section>
 
 
-<!-- ======================================================
-     FOOTER
-======================================================= -->
+  <!-- PROJECTS -->
 
-<footer>
+  <section id="projects" class="section">
 
-    © 2026 Limon Halder · AI Researcher ·
-    Built with curiosity.
+    <div class="container">
 
-</footer>
+      <div class="section-head reveal">
 
+        <div>
 
-<script>
+          <div class="section-kicker">
+            03 — Selected Projects
+          </div>
 
-/* =========================================================
-   STARFIELD
-========================================================= */
+          <h2 class="section-title">
+            Selected Research & Projects
+          </h2>
 
-const stars = document.getElementById("stars");
+          <div class="line"></div>
 
-for (let i = 0; i < 100; i++) {
+        </div>
 
-    const star = document.createElement("span");
+        <p class="section-sub">
+          Selected research systems, engineering projects,
+          and public repositories.
+        </p>
 
-    star.className = "star";
-
-    const size =
-        Math.random() * 1.8 + .5;
-
-    star.style.width =
-        `${size}px`;
-
-    star.style.height =
-        `${size}px`;
-
-    star.style.left =
-        `${Math.random() * 100}%`;
-
-    star.style.top =
-        `${Math.random() * 100}%`;
-
-    star.style.setProperty(
-        "--duration",
-        `${3 + Math.random() * 6}s`
-    );
-
-    star.style.setProperty(
-        "--delay",
-        `${Math.random() * 5}s`
-    );
-
-    star.style.setProperty(
-        "--opacity",
-        `${.2 + Math.random() * .65}`
-    );
-
-    stars.appendChild(star);
-}
+      </div>
 
 
-/* =========================================================
-   MOBILE MENU
-========================================================= */
+      <div class="project-grid">
 
-const menuBtn =
-    document.getElementById("menuBtn");
 
-const navLinks =
-    document.getElementById("navLinks");
+        <!-- Project 1 -->
 
-menuBtn.addEventListener(
-    "click",
-    () => {
+        <article class="project reveal">
 
-        navLinks.classList.toggle("open");
+          <div class="project-top">
 
-        menuBtn.textContent =
-            navLinks.classList.contains("open")
-                ? "×"
-                : "☰";
+            <span class="project-num">
+              RESEARCH 01
+            </span>
 
+            <span class="project-state">
+              2026 — PRESENT
+            </span>
+
+          </div>
+
+          <h3>
+            LLM Architectures, Training & Adaptation
+          </h3>
+
+          <p>
+            A from-scratch exploration of decoder-only LLMs
+            covering transformer foundations, MHA, GQA, GLA,
+            Dense FFN, MoE, pre-training, post-training,
+            alignment, reasoning, and production inference.
+          </p>
+
+          <div class="metric">
+            <strong>Benchmark:</strong>
+            GQA + MoE achieved PPL 40.83 and Top-1 Accuracy
+            35.79%, while reducing KV-cache memory by 50%
+            vs. standard MHA.
+          </div>
+
+          <div class="tags">
+            <span class="tag">PyTorch</span>
+            <span class="tag">MHA</span>
+            <span class="tag">GQA</span>
+            <span class="tag">GLA</span>
+            <span class="tag">MoE</span>
+            <span class="tag">GRPO</span>
+          </div>
+
+          <div class="project-bottom">
+
+            <span class="project-state">
+              Open Research
+            </span>
+
+            <a
+              class="repo-link"
+              target="_blank"
+              href="https://github.com/LimonHalder/LLM-Architecture-Exploration-from-Pre-training-to-Production"
+            >
+              VIEW REPOSITORY →
+            </a>
+
+          </div>
+
+        </article>
+
+
+        <!-- Project 2 -->
+
+        <article class="project reveal">
+
+          <div class="project-top">
+
+            <span class="project-num">
+              RESEARCH 02
+            </span>
+
+            <span class="project-state">
+              2026 — PRESENT
+            </span>
+
+          </div>
+
+          <h3>
+            Multimodal Models for Medical Imaging
+          </h3>
+
+          <p>
+            Investigating adaptive visual token pruning for
+            efficient vision-language inference while preserving
+            reasoning performance, alongside latent visual reasoning
+            that can dynamically retrieve and revisit visual evidence.
+          </p>
+
+          <div class="metric">
+            <strong>Research direction:</strong>
+            Efficient visual representations + latent reasoning
+            instead of relying only on text-based chain-of-thought.
+          </div>
+
+          <div class="tags">
+            <span class="tag">VLMs</span>
+            <span class="tag">Token Pruning</span>
+            <span class="tag">Multimodal AI</span>
+            <span class="tag">Visual Reasoning</span>
+          </div>
+
+          <div class="project-bottom">
+
+            <span class="project-state">
+              Ongoing Research
+            </span>
+
+            <a
+              class="repo-link"
+              target="_blank"
+              href="https://github.com/LimonHalder"
+            >
+              VIEW GITHUB →
+            </a>
+
+          </div>
+
+        </article>
+
+
+        <!-- Project 3 -->
+
+        <article class="project reveal">
+
+          <div class="project-top">
+
+            <span class="project-num">
+              RESEARCH 03
+            </span>
+
+            <span class="project-state">
+              2026 — PRESENT
+            </span>
+
+          </div>
+
+          <h3>
+            Foundation Models for Paper-Based ECG
+          </h3>
+
+          <p>
+            Curating a large-scale multimodal paper-based ECG
+            dataset and developing a self-supervised teacher–student
+            distillation framework for foundation-model pre-training.
+          </p>
+
+          <div class="metric">
+            <strong>Downstream evaluation:</strong>
+            ECG diagnosis, report generation, cross-modal retrieval,
+            and multimodal reasoning.
+          </div>
+
+          <div class="tags">
+            <span class="tag">ECG</span>
+            <span class="tag">Foundation Models</span>
+            <span class="tag">Self-Supervised Learning</span>
+            <span class="tag">Distillation</span>
+          </div>
+
+          <div class="project-bottom">
+
+            <span class="project-state">
+              Ongoing Research
+            </span>
+
+            <a
+              class="repo-link"
+              target="_blank"
+              href="https://github.com/LimonHalder"
+            >
+              VIEW GITHUB →
+            </a>
+
+          </div>
+
+        </article>
+
+
+        <!-- Project 4 -->
+
+        <article class="project reveal">
+
+          <div class="project-top">
+
+            <span class="project-num">
+              GITHUB 01
+            </span>
+
+            <span class="project-state">
+              PUBLIC
+            </span>
+
+          </div>
+
+          <h3>
+            Secure LangGraph Agent
+          </h3>
+
+          <p>
+            A modular secure AI agent built with LangChain
+            and LangGraph, featuring tool calling, threat detection,
+            structured logging, and a production-oriented architecture.
+          </p>
+
+          <div class="tags">
+            <span class="tag">LangGraph</span>
+            <span class="tag">LangChain</span>
+            <span class="tag">Tool Calling</span>
+            <span class="tag">AI Security</span>
+          </div>
+
+          <div class="project-bottom">
+
+            <span class="project-state">
+              GitHub Repository
+            </span>
+
+            <a
+              class="repo-link"
+              target="_blank"
+              href="https://github.com/LimonHalder/secured_agent"
+            >
+              VIEW REPOSITORY →
+            </a>
+
+          </div>
+
+        </article>
+
+
+        <!-- Project 5 -->
+
+        <article class="project reveal">
+
+          <div class="project-top">
+
+            <span class="project-num">
+              GITHUB 02
+            </span>
+
+            <span class="project-state">
+              PUBLIC
+            </span>
+
+          </div>
+
+          <h3>
+            Bengali RAG QA Bot
+          </h3>
+
+          <p>
+            A Bengali-language retrieval-augmented question answering
+            system demonstrating practical multilingual RAG workflows
+            and vector-based retrieval.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">RAG</span>
+            <span class="tag">LangChain</span>
+            <span class="tag">Vector Search</span>
+          </div>
+
+          <div class="project-bottom">
+
+            <span class="project-state">
+              GitHub Repository
+            </span>
+
+            <a
+              class="repo-link"
+              target="_blank"
+              href="https://github.com/LimonHalder/bengali-rag-qa-bot"
+            >
+              VIEW REPOSITORY →
+            </a>
+
+          </div>
+
+        </article>
+
+
+        <!-- Project 6 -->
+
+        <article class="project reveal">
+
+          <div class="project-top">
+
+            <span class="project-num">
+              GITHUB 03
+            </span>
+
+            <span class="project-state">
+              PUBLIC
+            </span>
+
+          </div>
+
+          <h3>
+            Model Context Protocol Project
+          </h3>
+
+          <p>
+            Hands-on exploration of Model Context Protocol concepts
+            and tool-oriented AI workflows, extending the broader
+            agentic-AI systems work in the portfolio.
+          </p>
+
+          <div class="tags">
+            <span class="tag">MCP</span>
+            <span class="tag">Python</span>
+            <span class="tag">Agents</span>
+            <span class="tag">Tool Use</span>
+          </div>
+
+          <div class="project-bottom">
+
+            <span class="project-state">
+              GitHub Repository
+            </span>
+
+            <a
+              class="repo-link"
+              target="_blank"
+              href="https://github.com/LimonHalder/Model_Context_Protocol_project"
+            >
+              VIEW REPOSITORY →
+            </a>
+
+          </div>
+
+        </article>
+
+
+        <!-- Project 7 -->
+
+        <article class="project reveal">
+
+          <div class="project-top">
+
+            <span class="project-num">
+              GITHUB 04
+            </span>
+
+            <span class="project-state">
+              PUBLIC
+            </span>
+
+          </div>
+
+          <h3>
+            Agentic Chatbot with LangGraph
+          </h3>
+
+          <p>
+            A tool-using conversational agent integrating ChatGroq,
+            Tavily web search, memory management, and StateGraph-based
+            routing between model responses and external tools.
+          </p>
+
+          <div class="tags">
+            <span class="tag">LangGraph</span>
+            <span class="tag">ChatGroq</span>
+            <span class="tag">Tavily</span>
+            <span class="tag">StateGraph</span>
+          </div>
+
+          <div class="project-bottom">
+
+            <span class="project-state">
+              GitHub Repository
+            </span>
+
+            <a
+              class="repo-link"
+              target="_blank"
+              href="https://github.com/LimonHalder/Agentic_chatbot_using_langgraph"
+            >
+              VIEW REPOSITORY →
+            </a>
+
+          </div>
+
+        </article>
+
+
+        <!-- Project 8 -->
+
+        <article class="project reveal">
+
+          <div class="project-top">
+
+            <span class="project-num">
+              GITHUB 05
+            </span>
+
+            <span class="project-state">
+              PUBLIC
+            </span>
+
+          </div>
+
+          <h3>
+            EEG Data Classification
+          </h3>
+
+          <p>
+            Public implementation associated with EEG-based
+            neurological disease research, reflecting the
+            signal-processing and deep-learning work developed
+            during the undergraduate thesis.
+          </p>
+
+          <div class="tags">
+            <span class="tag">EEG</span>
+            <span class="tag">PyTorch</span>
+            <span class="tag">GNN</span>
+            <span class="tag">3D CNN</span>
+          </div>
+
+          <div class="project-bottom">
+
+            <span class="project-state">
+              GitHub Repository
+            </span>
+
+            <a
+              class="repo-link"
+              target="_blank"
+              href="https://github.com/LimonHalder/EEG-data-classification"
+            >
+              VIEW REPOSITORY →
+            </a>
+
+          </div>
+
+        </article>
+
+
+        <!-- Project 9 -->
+
+        <article class="project reveal">
+
+          <div class="project-top">
+
+            <span class="project-num">
+              GITHUB 06
+            </span>
+
+            <span class="project-state">
+              PUBLIC
+            </span>
+
+          </div>
+
+          <h3>
+            Fine-tuning Gemma 3
+          </h3>
+
+          <p>
+            Practical experimentation with fine-tuning an open-weight
+            language model, aligned with the broader interest in
+            efficient adaptation and production-oriented LLM systems.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Gemma 3</span>
+            <span class="tag">Fine-tuning</span>
+            <span class="tag">LLMs</span>
+            <span class="tag">PyTorch</span>
+          </div>
+
+          <div class="project-bottom">
+
+            <span class="project-state">
+              GitHub Repository
+            </span>
+
+            <a
+              class="repo-link"
+              target="_blank"
+              href="https://github.com/LimonHalder/Fine-tuning-Gemma-3"
+            >
+              VIEW REPOSITORY →
+            </a>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- PUBLICATIONS -->
+
+  <section id="publications" class="section alt">
+
+    <div class="container">
+
+      <div class="section-head reveal">
+
+        <div>
+
+          <div class="section-kicker">
+            04 — Publications
+          </div>
+
+          <h2 class="section-title">
+            Publications
+          </h2>
+
+          <div class="line"></div>
+
+        </div>
+
+        <p class="section-sub">
+          Peer-reviewed publications and ongoing research manuscripts.
+        </p>
+
+      </div>
+
+
+      <div class="pub-list">
+
+
+        <article class="pub reveal">
+
+          <div class="pub-year">
+            2026
+          </div>
+
+          <div>
+
+            <h3>
+              Prompt Conditioned Channel Attention for Hierarchical
+              Feature Modulation toward Anatomy-Agnostic Segmentation
+            </h3>
+
+            <div class="pub-venue">
+              Scientific Reports · Journal Manuscript · Under Review
+            </div>
+
+            <span class="badge review">
+              Under Review
+            </span>
+
+            <div class="doi">
+              Code:
+              <a
+                href="https://github.com/LimonHalder"
+                target="_blank"
+              >
+                GitHub
+              </a>
+            </div>
+
+          </div>
+
+        </article>
+
+
+        <article class="pub reveal">
+
+          <div class="pub-year">
+            2025
+          </div>
+
+          <div>
+
+            <h3>
+              EEG Connectivity and Power Spectral Density-Based
+              Classification of Alzheimer’s Disease and
+              Frontotemporal Dementia Using 3D Convolutional
+              Neural Networks
+            </h3>
+
+            <div class="pub-venue">
+              IEEE International Conference on Electrical,
+              Computer and Communication Engineering (ECCE)
+            </div>
+
+            <span class="badge published">
+              Published
+            </span>
+
+            <div class="doi">
+              DOI:
+              <a
+                href="https://doi.org/10.1109/ECCE64574.2025.11013802"
+                target="_blank"
+              >
+                10.1109/ECCE64574.2025.11013802
+              </a>
+            </div>
+
+          </div>
+
+        </article>
+
+
+        <article class="pub reveal">
+
+          <div class="pub-year">
+            2024
+          </div>
+
+          <div>
+
+            <h3>
+              Fetal Head Segmentation and Head Circumference
+              Measurement Using Residual U-Net
+            </h3>
+
+            <div class="pub-venue">
+              IEEE International Conference on Information
+              and Communication Technology (ICICT)
+            </div>
+
+            <span class="badge published">
+              Published
+            </span>
+
+            <div class="doi">
+              DOI:
+              <a
+                href="https://doi.org/10.1109/ICICT64387.2024.10839692"
+                target="_blank"
+              >
+                10.1109/ICICT64387.2024.10839692
+              </a>
+            </div>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- EXPERIENCE -->
+
+  <section id="experience" class="section">
+
+    <div class="container">
+
+      <div class="section-head reveal">
+
+        <div>
+
+          <div class="section-kicker">
+            05 — Experience
+          </div>
+
+          <h2 class="section-title">
+            Research & Professional Experience
+          </h2>
+
+          <div class="line"></div>
+
+        </div>
+
+        <p class="section-sub">
+          Experience across academic research,
+          machine learning engineering, and AI systems.
+        </p>
+
+      </div>
+
+
+      <div class="timeline">
+
+
+        <div class="timeline-item reveal">
+
+          <div class="timeline-dot"></div>
+
+          <div class="date">
+            Sep 2025 — Feb 2026
+          </div>
+
+          <h3>
+            Trainee AI Engineer
+          </h3>
+
+          <div class="org">
+            PetaBytz Technologies Inc.
+          </div>
+
+          <ul>
+
+            <li>
+              Developed a multi-agent LLM workflow system
+              (Velixa) with role-based access control
+              for ServiceNow workflows.
+            </li>
+
+            <li>
+              Integrated RAG with ServiceNow knowledge bases
+              and deployed the platform on Microsoft Azure
+              and Microsoft Teams.
+            </li>
+
+            <li>
+              Built an LLM-based pharmaceutical document
+              validation framework using hybrid keyword +
+              semantic retrieval.
+            </li>
+
+            <li>
+              Designed automated document-revision recommendations
+              using FDA and EMA regulatory guidelines.
+            </li>
+
+          </ul>
+
+        </div>
+
+
+        <div class="timeline-item reveal">
+
+          <div class="timeline-dot"></div>
+
+          <div class="date">
+            2024 — 2025
+          </div>
+
+          <h3>
+            Undergraduate Thesis Research
+          </h3>
+
+          <div class="org">
+            KUET · EEG-based Alzheimer’s & FTD Classification
+          </div>
+
+          <ul>
+
+            <li>
+              Developed EEG representations using functional
+              connectivity, PSD, and 3D connectivity matrices.
+            </li>
+
+            <li>
+              Investigated GNN and 3D-CNN architectures
+              for neurological disease classification.
+            </li>
+
+            <li>
+              Thesis: 3D CNN and Mamba Attention-Guided Graph
+              Neural Networks for EEG-Based Alzheimer’s Disease
+              and Frontotemporal Dementia Classification.
+            </li>
+
+          </ul>
+
+        </div>
+
+
+        <div class="timeline-item reveal">
+
+          <div class="timeline-dot"></div>
+
+          <div class="date">
+            Jan 2020 — Sep 2025
+          </div>
+
+          <h3>
+            B.Sc. in Electrical & Electronic Engineering
+          </h3>
+
+          <div class="org">
+            Khulna University of Engineering & Technology (KUET)
+          </div>
+
+          <ul>
+
+            <li>
+              CGPA: 3.27 / 4.00 · Merit Scholarship
+              throughout undergraduate study.
+            </li>
+
+            <li>
+              Organizing Secretary, EEE Makers HUB —
+              coordinated a nationwide robotics competition.
+            </li>
+
+            <li>
+              Senior Executive, NeuralNet–AI Club —
+              organized AI workshops and mentored junior members.
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- HONORS -->
+
+  <section id="honors" class="section alt">
+
+    <div class="container">
+
+      <div class="section-head reveal">
+
+        <div>
+
+          <div class="section-kicker">
+            06 — Recognition
+          </div>
+
+          <h2 class="section-title">
+            Recognition & Achievements
+          </h2>
+
+          <div class="line"></div>
+
+        </div>
+
+      </div>
+
+
+      <div class="honor-grid">
+
+
+        <div class="honor reveal">
+
+          <div class="honor-icon">
+            🥇
+          </div>
+
+          <h3>
+            Biomed Datathon Finalist
+          </h3>
+
+          <p>
+            BUET BME 2024 · Developed a four-class heart
+            sound classification system using Bi-LSTM and
+            was invited to present at the final event.
+          </p>
+
+        </div>
+
+
+        <div class="honor reveal">
+
+          <div class="honor-icon">
+            ⚡
+          </div>
+
+          <h3>
+            Poridhi AI Hackathon
+          </h3>
+
+          <p>
+            Built an AI-powered semantic product-search system
+            using Gemma, prompt engineering, structured database
+            search, and RAG.
+          </p>
+
+        </div>
+
+
+        <div class="honor reveal">
+
+          <div class="honor-icon">
+            📓
+          </div>
+
+          <h3>
+            Kaggle Notebooks Expert
+          </h3>
+
+          <p>
+            Published 40+ public ML/DL notebooks and received
+            500+ cumulative community upvotes.
+          </p>
+
+        </div>
+
+
+        <div class="honor reveal">
+
+          <div class="honor-icon">
+            🎓
+          </div>
+
+          <h3>
+            Merit Scholarship
+          </h3>
+
+          <p>
+            KUET academic merit scholarship awarded in
+            recognition of sustained undergraduate
+            academic performance.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+
+    <div class="container">
+
+      <div class="contact-box reveal">
+
+        <div class="section-kicker">
+          07 — Contact
+        </div>
+
+        <h2 class="section-title">
+          Let's connect.
+        </h2>
+
+        <div
+          class="line"
+          style="margin:1rem auto"
+        ></div>
+
+        <p>
+          I’m interested in research collaborations,
+          graduate research opportunities, multimodal AI,
+          foundation models, and AI systems research.
+        </p>
+
+        <div class="contact-links">
+
+          <a
+            class="contact-link"
+            href="mailto:limonhalder79@gmail.com"
+          >
+            ✉ Email
+          </a>
+
+          <a
+            class="contact-link"
+            href="tel:+8801629219556"
+          >
+            ☎ +880 1629 219 556
+          </a>
+
+          <a
+            class="contact-link"
+            target="_blank"
+            href="https://github.com/LimonHalder"
+          >
+            GitHub
+          </a>
+
+          <a
+            class="contact-link"
+            target="_blank"
+            href="https://www.linkedin.com/in/limon-halder79/"
+          >
+            LinkedIn
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 Limon Halder · AI Researcher · limonhalder.github.io
+  </footer>
+
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    /* Starfield */
+
+    const stars =
+      document.getElementById("stars");
+
+    for (let i = 0; i < 115; i++) {
+
+      const s =
+        document.createElement("span");
+
+      s.className = "star";
+
+      const size =
+        Math.random() * 1.8 + .45;
+
+      s.style.cssText =
+        `width:${size}px;
+         height:${size}px;
+         left:${Math.random()*100}%;
+         top:${Math.random()*100}%;
+         --d:${3+Math.random()*5}s;
+         --delay:${Math.random()*7}s;
+         --op:${.25+Math.random()*.55};`;
+
+      stars.appendChild(s);
     }
-);
 
 
-document
-    .querySelectorAll(".nav-links a")
-    .forEach(link => {
+    /* Scroll Reveal */
 
-        link.addEventListener(
-            "click",
-            () => {
+    const observer =
+      new IntersectionObserver(
+        entries => {
 
-                navLinks.classList.remove("open");
+          entries.forEach(entry => {
 
-                menuBtn.textContent = "☰";
+            if (entry.isIntersecting) {
+
+              entry.target.classList.add(
+                "visible"
+              );
 
             }
-        );
 
-    });
-
-
-/* =========================================================
-   SCROLL REVEAL
-========================================================= */
-
-const observer =
-    new IntersectionObserver(
-        entries => {
-
-            entries.forEach(
-                entry => {
-
-                    if (
-                        entry.isIntersecting
-                    ) {
-
-                        entry.target
-                            .classList
-                            .add("visible");
-
-                    }
-
-                }
-            );
+          });
 
         },
         {
-            threshold: .12
+          threshold: .1
         }
-    );
+      );
 
 
-document
-    .querySelectorAll(".reveal")
-    .forEach(
-        element =>
-            observer.observe(element)
-    );
+    document
+      .querySelectorAll(".reveal")
+      .forEach(el =>
+        observer.observe(el)
+      );
 
-
-/* =========================================================
-   SCROLL PROGRESS
-========================================================= */
-
-const progress =
-    document.getElementById("progress");
-
-window.addEventListener(
-    "scroll",
-    () => {
-
-        const scrollTop =
-            window.scrollY;
-
-        const height =
-            document.documentElement
-                .scrollHeight
-            - window.innerHeight;
-
-        const percentage =
-            (scrollTop / height) * 100;
-
-        progress.style.width =
-            `${percentage}%`;
-
-    },
-    { passive: true }
-);
-
-
-/* =========================================================
-   COPY EMAIL
-========================================================= */
-
-const email =
-    "limonhalder79@gmail.com";
-
-const copyButton =
-    document.getElementById("copyEmail");
-
-copyButton.addEventListener(
-    "click",
-    async () => {
-
-        try {
-
-            await navigator.clipboard
-                .writeText(email);
-
-            copyButton.textContent =
-                "✓ email copied";
-
-            setTimeout(
-                () => {
-
-                    copyButton.textContent =
-                        "limonhalder79@gmail.com · click to copy";
-
-                },
-                1800
-            );
-
-        } catch {
-
-            window.location.href =
-                `mailto:${email}`;
-
-        }
-
-    }
-);
-
-
-/* =========================================================
-   ACTIVE NAVIGATION
-========================================================= */
-
-const sections =
-    document.querySelectorAll(
-        "section[id]"
-    );
-
-const links =
-    document.querySelectorAll(
-        ".nav-links a"
-    );
-
-const navObserver =
-    new IntersectionObserver(
-        entries => {
-
-            entries.forEach(
-                entry => {
-
-                    if (
-                        entry.isIntersecting
-                    ) {
-
-                        links.forEach(
-                            link => {
-
-                                link.style.color =
-                                    "";
-
-                            }
-                        );
-
-                        const active =
-                            document.querySelector(
-                                `.nav-links a[href="#${entry.target.id}"]`
-                            );
-
-                        if (active) {
-
-                            active.style.color =
-                                "var(--blue)";
-
-                        }
-
-                    }
-
-                }
-            );
-
-        },
-        {
-            rootMargin:
-                "-30% 0px -60% 0px"
-        }
-    );
-
-
-sections.forEach(
-    section =>
-        navObserver.observe(section)
-);
-
-</script>
+  </script>
 
 </body>
 </html>
